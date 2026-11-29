@@ -1,55 +1,106 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const homeLinks = [
+const latestProject = {
+	title: 'ExamLens',
+	description: 'An Android app that helps teachers grade OMR sheets and handwritten answers, so marking a stack of exams is faster and less tedious.',
+	tags: ['Kotlin', 'Jetpack Compose', 'OMR scanning'],
+	href: '/projects/'
+};
+
+const skills = [
 	{
-		href: '/projects/',
-		title: 'Projects',
-		description: "Things I've built and shipped.",
-		external: false
+		badge: 'Main focus',
+		title: 'Native Android',
+		description: 'Apps in Kotlin and Jetpack Compose, including ones that fetch and show data from APIs.'
 	},
 	{
-		href: '/notes/',
-		title: 'Notes',
-		description: 'Thoughts, learnings, fragments.',
-		external: false
+		badge: 'Certified',
+		title: 'Web frontend',
+		description: 'Responsive, accessible websites, with the HTML, CSS and JavaScript to build them from scratch.'
 	},
 	{
-		href: '/about/',
-		title: 'About',
-		description: 'Who I am and what I care about.',
-		external: false
-	},
-	{
-		href: 'https://github.com/SAJIBxD',
-		title: 'GitHub',
-		description: 'Open source work and experiments.',
-		external: true
+		badge: 'Learning',
+		title: 'Machine learning and backend',
+		description: 'Exploring ML with PyTorch and working through backend development, one project at a time.'
 	}
+];
+
+const exploreLinks = [
+	{ href: '/projects/', title: 'Projects', description: "Tools I've built, with the stack and the reasoning.", external: false },
+	{ href: '/notes/', title: 'Notes', description: "Short write-ups on what I'm learning, and things that broke.", external: false },
+	{ href: '/about/', title: 'About', description: 'Who I am, how I work, and what I care about.', external: false },
+	{ href: '/watchlist/', title: 'Watchlist', description: "What I'm watching, and what I thought of it.", external: false },
+	{ href: 'https://github.com/SAJIBxD', title: 'GitHub', description: 'Open source work and experiments.', external: true }
 ];
 ---
 
-<Layout title="Sajib — Exploring & Building on the Web" description="Personal website of Sajib." mainClass="home">
-	<section class="hero">
-		<p class="hero-eyebrow">Personal site</p>
-		<h1 class="hero-name">
-			Slowly<br /><em>building</em><br />the web.
-		</h1>
-		<p class="hero-tagline">A small place on the web where I build things and share what I learn.</p>
-	</section>
-
-	<section class="links-section">
-		<p class="section-label">Explore</p>
-		<div class="link-grid">
-			{homeLinks.map((link, index) => (
-				<a href={link.href} class="link-card" target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
-					<span class="link-card-num">{String(index + 1).padStart(2, '0')}</span>
-					<div class="link-card-title">
-						{link.title} <span class="arrow">{link.external ? '↗' : '→'}</span>
-					</div>
-					<p class="link-card-desc">{link.description}</p>
-				</a>
-			))}
+<Layout title="Sajib — Android developer" description="Sajib builds native Android apps with Kotlin and Jetpack Compose, and builds for the web too.">
+	<div class="home-page">
+		<div class="hero">
+			<h1>
+				I build <em>Android apps</em>
+				and the web around them.
+			</h1>
+			<p class="lede">
+				<strong>I'm Sajib.</strong> I build native Android apps with Kotlin and
+				Jetpack Compose, and I design and code websites. I'm also learning machine
+				learning and backend, and I share what I learn here.
+			</p>
+			<div class="btns">
+				<a class="btn primary" href="#work">See my work</a>
+				<a class="btn" href="/notes/">Read my notes</a>
+			</div>
 		</div>
-	</section>
+
+		<section id="work">
+			<h2>Latest project</h2>
+			<p class="sub">The thing I'm building right now.</p>
+			<a class="feature" href={latestProject.href}>
+				<h3>{latestProject.title}</h3>
+				<p>{latestProject.description}</p>
+				<ul class="tags">
+					{latestProject.tags.map((tag) => <li>{tag}</li>)}
+				</ul>
+				<span class="more">Read the project →</span>
+			</a>
+		</section>
+
+		<section>
+			<h2>What I work on</h2>
+			<p class="sub">Where I'm strongest, and what I'm still learning.</p>
+			<div class="skills">
+				{skills.map((skill) => (
+					<div>
+						<span class="badge">{skill.badge}</span>
+						<h3>{skill.title}</h3>
+						<p>{skill.description}</p>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section>
+			<h2>Keep exploring</h2>
+			<p class="sub">Pick where to go next.</p>
+			<ul class="links">
+				{exploreLinks.map((link) => (
+					<li>
+						<a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
+							<h3>{link.title}</h3>
+							<p>{link.description}</p>
+							<span class="arrow">{link.external ? '↗' : '→'}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</section>
+
+		<section>
+			<div class="hire">
+				<p>Need an Android app or a website? Let's talk.</p>
+				<a class="btn" href="https://github.com/SAJIBxD">Say hi on GitHub</a>
+			</div>
+		</section>
+	</div>
 </Layout>
