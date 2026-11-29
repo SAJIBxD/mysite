@@ -273,7 +273,7 @@ footer {
   margin-bottom: 2rem;
 }
 .home-page .lede strong { color: var(--ink); font-weight: 500; }
-.home-page .btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.home-page .btns { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 3rem; }
 .home-page .btn {
   display: inline-block;
   padding: 0.8rem 1.4rem;
