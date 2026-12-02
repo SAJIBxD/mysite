@@ -1,28 +1,19 @@
 ---
 title: MultiScraper<em>Search</em>
-description: A FastAPI app that aggregates movie/series search results from multiple scraper sources.
-summary: A FastAPI app that aggregates movie/series search results from multiple scraper sources.
-stack: Python · Web Scraping · FastAPI · JSON
-tags: ["API", "Personal"]
+description: A FastAPI service that queries multiple movie and series scraper sources and groups their results into one response.
+summary: Search three movie and series sources through one FastAPI endpoint, with results grouped by source.
+stack: Python · FastAPI · Requests · Beautiful Soup
+tags: ["Backend", "API", "Web Scraping"]
 pubDate: 2025-12-22
-order: 1
+order: 2
+featured: true
+demoUrl: https://multiscrapersearch.onrender.com/
+repoUrl: https://github.com/SAJIBxD/MultiScraperSearch
 ---
 
-I got tired of searching the same movie title across half a dozen sites to find where I could watch it. So I built a thing that does it for me.
+I got tired of searching the same movie title across several sites, so I built a small service that brings their results into one interface.
 
-MultiScraperSearch is a FastAPI project that takes a search query, fires it at multiple scraper sources in parallel, and returns everything grouped by source. One query, one response, no tab-hopping.
-
-## Tech Stack
-
-Python · Web Scraping · FastAPI · JSON
-
-## Live Demo
-
-[https://multiscrapersearch.onrender.com/](https://multiscrapersearch.onrender.com/)
-
-## Source Code
-
-[https://github.com/SAJIBxD/MultiScraperSearch](https://github.com/SAJIBxD/MultiScraperSearch)
+MultiScraperSearch uses FastAPI to expose one search endpoint and a separate scraper class for each source. The current implementation includes three sources: Mlwbd, MoviesMod, and MoviesLeech.
 
 ## Screenshot
 
@@ -30,15 +21,15 @@ Python · Web Scraping · FastAPI · JSON
 
 _Search UI for querying multiple scraper sources from one place._
 
-## How It Works
+## How a search works
 
-1. Type a keyword in the frontend.
-2. It calls `/search/{query}` on the backend.
-3. Backend loops through all registered scraper classes — each one fetches and parses its target site.
-4. Results come back as JSON, grouped by source.
-5. The UI renders each source as its own section with clickable result cards.
+1. A visitor enters a movie or series title in the frontend.
+2. The frontend sends the query to `/search/{query}`.
+3. The route calls each registered scraper and collects its results.
+4. The API returns the results grouped by source.
+5. The frontend displays each source in its own section.
 
-The whole flow takes a couple seconds. Way faster than checking five tabs manually.
+The response is deliberately simple: each source has its own key, with its matching titles, URLs, and thumbnails underneath.
 
 ## API Response Shape
 
@@ -59,15 +50,28 @@ The search endpoint returns a list of source objects:
 ]
 ```
 
-## What I Learned Building This
+## An important implementation detail
 
-- **Every source has different HTML.** You can't reuse selectors blindly — each site structures things differently. Scrapers break when markup changes, so maintenance is part of the gig.
-- **Grouping results by source** made debugging way easier. If one scraper returns nothing, you can see exactly which one failed.
-- **A minimal frontend goes a long way.** I kept it simple — `FileResponse("index.html")` — and it does everything I need.
+The current version runs the scraper calls **sequentially**. The route loops through the scraper instances and calls each one's `request()` method before moving to the next one. It does not yet query all sources concurrently.
 
-## What I'd Add Next
+That makes the first implementation easy to follow, but it also means the total response time can grow as more sources are added or as one source becomes slow.
 
-- Timeout/retry handling per source (some sites are slow)
-- Run requests concurrently for better speed
-- Caching for repeated queries
-- Better normalization so results from different sources are easier to compare
+## What I learned
+
+- **Scrapers need source-specific parsing.** Each site has its own markup, so a single set of selectors is not enough.
+- **Separating scraper classes helps isolate changes.** When one source changes its HTML, its parsing logic can be updated without rewriting the whole search route.
+- **A predictable response shape simplifies the frontend.** Grouping results by source makes it easier to show which scraper returned each result.
+
+## Trade-offs and next steps
+
+The current request helper uses `requests.get()` without an explicit timeout. A slow or unresponsive source can therefore hold up the request.
+
+The next improvements I'd make are:
+
+- Add request timeouts and handle failures per source.
+- Run independent scraper calls concurrently.
+- Cache repeated search queries.
+- Normalize result fields so different sources are easier to compare.
+- Add tests around parsing and source failures.
+
+Scraper reliability also depends on external websites keeping their page structure stable, so the sources need occasional maintenance.

@@ -20,6 +20,9 @@ const projects = defineCollection({
 		stack: z.string().optional(),
 		tags: z.array(z.string()).optional(),
 		order: z.number().optional(),
+		featured: z.boolean().optional(),
+		demoUrl: z.string().url().optional(),
+		repoUrl: z.string().url().optional(),
 		pubDate: z.coerce.date()
 	})
 });

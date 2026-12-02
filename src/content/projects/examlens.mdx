@@ -1,0 +1,36 @@
+---
+title: ExamLens / <em>AutoGrade</em>
+description: An Android assessment-grading app for creating exams, processing OMR answer sheets, reviewing uncertain reads, and exploring results.
+summary: A Kotlin and Jetpack Compose app backed by Django REST Framework, with an OMR pipeline that grades scanned answer sheets and keeps uncertain answers available for teacher review.
+stack: Kotlin · Jetpack Compose · Django REST Framework · OpenCV
+tags: ["Android", "OMR", "Education"]
+pubDate: 2026-11-29
+order: 1
+featured: true
+---
+
+ExamLens (AutoGrade) is an Android app and backend for managing multiple-choice assessments. It brings exam setup, answer-sheet processing, review, and result reporting into one workflow for teachers.
+
+## From answer key to results
+
+A teacher creates an assessment with its answer key and marking policy, then uploads scanned or photographed answer sheets. The Android app communicates with a Django REST Framework API, which queues the sheets for processing and reports job progress.
+
+The OMR pipeline validates each image, finds and aligns the page, locates the printed bubble grid, reads marked choices, and compares them with the answer key. It supports flat scans and phone photos, and does not depend on a fixed sheet template. The answer key and mark policy can be changed later; existing recognized answers can then be rescored without reading the images again.
+
+## Review stays in the loop
+
+Not every mark is clear enough to grade automatically. Sheets and individual questions can be flagged for cases such as multiple marks, ambiguous fills, low confidence, missing bubbles, or a question the reader could not detect. A teacher can inspect the result, verify a selected answer, and have the sheet rescored.
+
+The app also supports retrying rejected sheets, adding more submissions to an assessment, viewing assessment analytics, and exporting results as CSV. Processing jobs expose their stage and progress so the app can show what is happening rather than treating grading as an opaque upload.
+
+## Implementation notes
+
+The Android client is written in Kotlin with Jetpack Compose. Its assessment and OMR screens use a repository layer over Retrofit APIs for assessment setup, answer keys, processing jobs, sheet review, verification, analytics, and exports. The backend handles image processing and grading, while the app provides the teacher-facing workflow.
+
+## What this project explores
+
+- **Computer vision in a practical workflow:** page alignment and bubble recognition have to cope with real scans and phone photos, not only a perfectly positioned template.
+- **Human review for uncertain results:** confidence flags make questionable readings visible instead of silently treating every prediction as certain.
+- **A complete mobile-to-backend flow:** assessment data, uploaded files, asynchronous jobs, review actions, and reports need to stay connected and understandable.
+
+The system is designed to assist with objective OMR grading. It does not grade handwritten responses, and automated reads should be reviewed when a sheet is unclear. The processing worker currently runs in a background thread inside the web process, so a production deployment would need additional work around durable job execution and operational monitoring.

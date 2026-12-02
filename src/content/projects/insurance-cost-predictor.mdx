@@ -1,42 +1,42 @@
 ---
 title: <em>Insurance</em> Cost Predictor
-description: Predicts how much an insurance will cost for you.
-summary: Predicts how much an insurance will cost for you.
-stack: Python · Scikit-learn · Pandas · NumPy
-tags: ["Machine Learning", "Personal"]
+description: A Gradio app that uses a trained regression model to estimate insurance costs from profile inputs.
+summary: "An end-to-end regression experiment: preprocess profile data, run a trained model, and return an estimated insurance cost."
+stack: Python · Pandas · NumPy · Scikit-learn · Gradio
+tags: ["Machine Learning", "Regression", "Python"]
 pubDate: 2026-01-20
+order: 3
+featured: true
+demoUrl: https://huggingface.co/spaces/SajibXD/insurance-cost-predictor
 ---
 
-I wanted to answer a practical question: "roughly how much would insurance cost for someone with this profile?" I could've just looked up rate tables, but where's the fun in that?
+I wanted to take a machine-learning model beyond a notebook and make it usable through a small web interface. This project is a regression experiment that estimates insurance costs from a set of profile inputs.
 
-This is a small ML regression project — my first attempt at taking a model from training to a working web app.
+The app is built with Gradio and hosted on Hugging Face Spaces.
 
-## Tech Stack
-
-Python · Pandas · NumPy · Scikit-learn · Gradio
-
-## Live Demo
-
-[https://huggingface.co/spaces/SajibXD/insurance-cost-predictor](https://huggingface.co/spaces/SajibXD/insurance-cost-predictor)
+## App Preview
 
 ![Insurance Cost Predictor app interface](/insurance-cost-predictor.webp)
 
 _App interface preview._
 
-## How It Works
+## How it works
 
-Input your age, BMI, smoking status, and a few other profile fields. The app preprocesses the data (handling categorical features, scaling numerics), runs it through a trained regression model, and spits out a predicted cost.
+1. A visitor enters profile information such as age, BMI, and smoking status.
+2. The app prepares the input using the preprocessing steps expected by the model.
+3. A trained regression model generates an estimated cost.
+4. Gradio displays the prediction in the interface.
 
-The UI is built with **Gradio** — I chose it because I wanted something that Just Works without spending a week on frontend code. Hugging Face Spaces handles the hosting.
+The important part is keeping the preprocessing used by the app consistent with the preprocessing expected by the trained model. A mismatch there can make a working interface return misleading predictions.
 
-## What I Learned
+## What I learned
 
-- **Feature preprocessing matters more than model choice.** A clean pipeline with the right transformations beats a fancier model with sloppy inputs every time.
-- **Model metrics lie.** You can have great looking R² scores and still get individual predictions that make no sense. Sanity-checking outputs is non-negotiable.
-- **Gradio is a cheat code** for putting ML models on the internet fast. It's not pretty, but it works and nobody's judging your UI when the model itself is the interesting part.
+- **Preprocessing is part of the model.** Categorical encoding and numerical transformations need to match the training pipeline.
+- **A single score doesn't tell the whole story.** Aggregate metrics should be considered alongside sensible checks of individual predictions.
+- **A lightweight interface helps with iteration.** Gradio let me expose the model without building a separate frontend application.
 
-## What I'd Add Next
+## Scope and limitations
 
-- Better input validation and edge-case handling (what happens when someone enters a negative age?)
-- Prediction confidence intervals — knowing the model is unsure is useful information
-- A mode to compare multiple regression models side by side so you can see how different approaches differ
+This is an educational machine-learning demo, not an insurance quote or a tool for making financial decisions. A prediction is only as useful as the data and assumptions behind the model.
+
+The next improvements I'd prioritize are stronger input validation, clearer documentation of the training data and evaluation process, and a comparison between multiple regression models. I would publish evaluation metrics only alongside the exact dataset split and evaluation method used to produce them.

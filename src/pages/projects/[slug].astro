@@ -12,25 +12,38 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const formattedDate = new Intl.DateTimeFormat('en-US', {
-	month: 'short',
-	day: 'numeric',
-	year: 'numeric'
-}).format(entry.data.pubDate);
-
-const tagLine = entry.data.tags?.length ? ` - ${entry.data.tags.join(' - ')}` : '';
+const tags = entry.data.tags ?? [];
 ---
 
 <Layout
-	title={entry.data.title}
-	description={entry.data.description ?? entry.data.title}
+	title={`${entry.data.title.replace(/<[^>]*>/g, '')} — Sajib`}
+	description={entry.data.description ?? entry.data.title.replace(/<[^>]*>/g, '')}
 	mainClass="project-detail"
 >
 	<header class="page-header">
 		<p class="page-eyebrow">Project</p>
 		<h1 class="page-title" set:html={entry.data.title} />
 		<p class="page-subtitle">{entry.data.description ?? 'A project write-up from my archive.'}</p>
-		<p class="page-subtitle page-subtitle--mono">{formattedDate}{tagLine}</p>
+		{entry.data.stack ? <p class="project-meta">{entry.data.stack}</p> : null}
+		{tags.length ? (
+			<div class="project-tags project-detail-tags">
+				{tags.map((tag) => <span class="tag">{tag}</span>)}
+			</div>
+		) : null}
+		{(entry.data.demoUrl || entry.data.repoUrl) && (
+			<div class="project-actions">
+				{entry.data.demoUrl ? (
+					<a class="project-action" href={entry.data.demoUrl} target="_blank" rel="noopener noreferrer">
+						Live demo <span>↗</span>
+					</a>
+				) : null}
+				{entry.data.repoUrl ? (
+					<a class="project-action" href={entry.data.repoUrl} target="_blank" rel="noopener noreferrer">
+						Source code <span>↗</span>
+					</a>
+				) : null}
+			</div>
+		)}
 	</header>
 
 	<article class="prose">

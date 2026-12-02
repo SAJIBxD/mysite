@@ -1,39 +1,37 @@
 ---
 title: Chat<em>App</em>
-description: Simple messaging app with React, Express, and MongoDB.
-summary: Simple messaging app with React, Express, and MongoDB.
-stack: React · Express · MongoDB · Socket.io
-tags: ["Web App", "Personal"]
+description: A real-time messaging app built with React, Express, MongoDB, and Socket.IO.
+summary: A real-time chat experiment focused on WebSocket communication and persistent message history.
+stack: React · Express · MongoDB · Socket.IO
+tags: ["Full-stack", "Real-time", "WebSockets"]
 pubDate: 2025-03-26
-order: 2
+order: 4
+demoUrl: https://chat-client-33n1.onrender.com/
 ---
 
-ChatApp is a real-time messaging app I built to properly understand WebSockets. I'd read about them plenty of times, but reading and building are two very different things.
+I built ChatApp to understand real-time communication by implementing it in a working application. The main focus was learning how a browser client, an API server, a WebSocket connection, and a database fit together.
 
-## Tech Stack
+## What it does
 
-React · Express · MongoDB · Socket.io
+- Connects users to a shared chat interface.
+- Delivers new messages in real time through Socket.IO.
+- Stores message history in MongoDB so it remains available after a page refresh.
+- Uses a React interface to update the message list when new socket events arrive.
 
-## Live Demo
+## How it is structured
 
-[https://chat-client-33n1.onrender.com/](https://chat-client-33n1.onrender.com/)
+The frontend is built with React. The Express backend handles ordinary HTTP routes, including message-history requests, while Socket.IO handles live message events.
 
-## How It Works
+MongoDB stores the messages. This separates the job of loading previous messages from the job of receiving new ones, and it gave me a practical way to work with both request-response APIs and persistent connections in one project.
 
-Users connect, messages fly through Socket.io in real time, and chat history is persisted in MongoDB so conversations survive a page refresh. The UI is intentionally minimal — a clean message list, an input bar, and nothing else.
+## What I focused on
 
-The backend is Express with two concerns: REST routes for fetching message history, and the Socket.io server for live messaging. Keeping them separate made the code easier to reason about.
+- **Connection behavior:** understanding how the client behaves when a socket disconnects and reconnects.
+- **State updates:** adding incoming messages to the interface without polling or refreshing the page.
+- **Separation of concerns:** keeping React components, HTTP routes, and socket event handling understandable.
 
-On the frontend, React handles the reactive state — new messages from the socket update the UI instantly without polling or manual refresh.
+## Current limitations
 
-## What I Focused On
+This demo is a shared public room. It does not have user authentication or private conversations, so messages should not be treated as private and personal information should not be posted there.
 
-- **Stable socket connections** — the last thing you want in a chat app is messages that don't arrive. Socket.io handles reconnection, but I spent time making sure the UX doesn't break when someone's wifi dips.
-- **A clean UI** that stays readable even during long conversations. No busy backgrounds, no animated avatars, no distractions.
-- **Clean separation** between the frontend components, the API routes, and the socket event handlers. Made debugging a lot easier.
-
-## What I'd Add Next
-
-- Authentication and private rooms (right now anyone can join and see all messages)
-- Message timestamps and read indicators
-- Better mobile layout — the keyboard UX on phones is rough and needs work
+The next improvements would be authentication, private rooms, message timestamps, clearer connection states, and better mobile keyboard behavior.

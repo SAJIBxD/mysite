@@ -1,40 +1,37 @@
 ---
 title: Why I prefer <em>simple tools</em>
-description: On choosing boring, understandable tools over clever ones.
-summary: On choosing boring, understandable tools over clever ones.
+description: On choosing understandable tools over clever ones.
+summary: Why I prefer tools that are easy to understand, debug, and replace.
 pubDate: 2026-01-14
 ---
 
-I've spent enough time fighting with tools that were supposed to make my life easier. Somewhere along the way I realized: if a tool takes more time to configure than to actually use, it's not a tool — it's a hobby.
+I've spent enough time fighting with tools that were supposed to make my life easier. Somewhere along the way I realized: if a tool takes more time to configure than to actually use, it may be solving the wrong problem.
 
-Don't get me wrong, I love a good hack. But when it comes to production code, collaborative projects, or even just my own workflow — I reach for the boring option every time.
+I still enjoy experimenting with new tools. But for production code, shared projects, and everyday workflows, I usually start with the simplest option that meets the requirements.
 
-## Why boring wins
+## Why simple tools work well
 
-Simple tools have a few properties that make them hard to beat:
+**You can understand them.** A small tool's source or configuration is easier to follow. You can trace what happens without relying on layers of hidden behavior.
 
-**You can understand them.** Open up a small tool's source or config and you can trace through it in one sitting. No magic. No "it works but I don't know why."
+**You can debug them.** When something breaks, a smaller surface area usually makes it easier to find the cause.
 
-**You can debug them.** When something breaks (and it will), the surface area is small. There aren't fifteen layers of abstraction between you and the problem.
-
-**You can replace them.** If a simple tool stops serving you, you swap it out without rewriting everything around it. Try that with your all-in-one platform.
+**You can replace them.** If a tool stops serving you, a focused component is often easier to swap out than an all-in-one system that owns half your workflow.
 
 ## The test I use
 
-Before I adopt any tool (or write my own), I ask three questions:
+Before I adopt a tool or write my own, I ask three questions:
 
 1. Can I explain what it does in one paragraph?
-2. Can someone else debug it in one sitting?
-3. Can I replace it without rewriting everything?
+2. Can someone else debug it without learning an entire platform?
+3. Can I replace it without rewriting everything around it?
 
-If the answer to any of those is "no," I'm skeptical. Sometimes the complexity is justified. But more often than not, it's accidental — accumulated through feature creep and "what if" thinking.
+A "no" doesn't automatically rule a tool out. Sometimes the complexity is justified. I just want to know what problem that complexity is solving.
 
-## A concrete example
+## A small example
 
-I wrote this tiny function recently for estimating insurance costs:
+A simple rule-based calculation can be easier to understand than a general-purpose model when the goal is only to demonstrate a few explicit rules:
 
 ```python
-# simple, boring, and clear
 def estimate_cost(age, bmi, smoker):
     base = 120
     base += (age - 18) * 4
@@ -42,22 +39,23 @@ def estimate_cost(age, bmi, smoker):
     base += 200 if smoker else 0
     return max(base, 0)
 
+
 print(estimate_cost(28, 23.4, False))
 ```
 
-Is it the most elegant solution in the world? No. Could it be refactored into a class hierarchy with strategy patterns and dependency injection? Sure. Would that make it better? Absolutely not. It's readable, testable, and does exactly what it says. That's worth more than cleverness.
+This is a hand-written heuristic, not a trained regression model and not a reliable estimate of real insurance prices. Its purpose here is only to demonstrate a calculation whose rules are visible in the code.
 
-## What about when you actually need complexity?
+That distinction matters: a short formula can be useful for an example, but it should not be presented as machine learning or as a validated prediction.
 
-This isn't an argument against complexity — it's an argument for clarity. Some problems genuinely demand complex solutions. The trick is not adding complexity before you've confirmed you need it.
+## When complexity is justified
 
-I've found that most "complex" requirements turn out to be simpler than they first appear. Start boring. Add complexity only when you can point to a specific gap the simple solution can't fill.
+This isn't an argument against complex systems. Some problems genuinely need queues, databases, distributed services, or richer abstractions.
 
-## The comparison
+The useful question is whether the complexity solves a real requirement. I prefer to start with a clear baseline, then add the machinery when I can point to the limitation that requires it.
 
-| Approach | Clarity | Maintenance | Replacability |
-| --- | --- | --- | --- |
-| Small tools | High | Low effort | Easy |
-| All-in-one suite | Medium | High effort | Painful |
+| Approach | Clarity | Maintenance |
+| --- | --- | --- |
+| Small, focused tool | Usually easier to inspect | Usually lower effort |
+| Broad, all-in-one suite | Depends on its abstractions | Can become harder to replace |
 
-I know which side I'd rather be on.
+I know which side I'd rather start from.

@@ -1,56 +1,48 @@
 ---
 title: File<em>Sync</em>
-description: Multi-user file upload service with JWT sessions, API tokens, and per-user storage quotas.
-summary: Multi-user file upload service with JWT sessions, API tokens, and per-user storage quotas.
+description: A multi-user file service with private upload spaces, a browser dashboard, and token-based API access.
+summary: A multi-user file service for uploading, managing, and accessing files through a browser dashboard or API token.
 stack: FastAPI · Python · JWT · Bcrypt · JSON Storage
-tags: ["API", "Backend", "Personal"]
+tags: ["Backend", "API", "File Handling"]
 pubDate: 2026-04-26
-order: 3
+order: 1
+featured: true
+demoUrl: https://filesync-foa8.onrender.com/
+repoUrl: https://github.com/SAJIBxD/FileSync
 ---
 
-FileSync is a lightweight multi-user file service. Each user gets a private upload space with a dashboard and API access. I built it because I wanted a simple file locker that didn't require signing up for a cloud service or configuring S3 buckets.
+FileSync is a small file service I built because I wanted one place to upload files manually and send files from scripts without adding a larger cloud-storage workflow.
 
-## Tech Stack
+Each account gets its own upload area, a browser dashboard, and an API token for programmatic access. The project is intentionally focused on the complete file-management loop rather than a long list of unrelated features.
 
-FastAPI · Python · JWT · Bcrypt · JSON Storage
+## What it does
 
-## Live Demo
+- Create an account and sign in to a browser dashboard.
+- Upload, open, download, and delete files.
+- Use an API token to upload files from scripts and automation.
+- Apply a 100 MB storage quota per user.
+- Sanitize filenames, reject path traversal attempts, and rename collisions instead of silently overwriting files.
 
-[https://filesync-foa8.onrender.com/](https://filesync-foa8.onrender.com/)
+## How access works
 
-## Source Code
+There are two ways to use the service:
 
-[https://github.com/SAJIBxD/FileSync](https://github.com/SAJIBxD/FileSync)
+1. **Browser sessions:** the dashboard uses short-lived JWTs for signed-in actions.
+2. **API access:** users can create and rotate longer-lived API tokens for scripts.
 
-## Core Functionality
+The browser upload route is `/{username}/upload`; the token-based endpoint is `/api/upload`. Keeping these flows separate makes the intended use of each credential easier to understand.
 
-Create a user, log in, upload files, open/download/delete them. That's the core loop.
+## Implementation decisions
 
-The auth is two-pronged:
+The backend is built with FastAPI. The interface uses server-rendered templates with a small amount of browser-side JavaScript for login persistence and dashboard interactions.
 
-1. **JWT sessions** — short-lived tokens for the browser dashboard. Login, get a token, do your thing.
-2. **API tokens** — long-lived tokens for scripts and automation. Rotate them when needed.
+Passwords are processed with a SHA-256 pre-hash before bcrypt. Account data is stored in a JSON file rather than a database. That keeps the project small, but it also creates a clear limit on how far the current storage approach can scale.
 
-Passwords are hashed with bcrypt (after a SHA-256 pre-hash). User data lives in a JSON file — not production-grade, but fine for personal use.
+## Trade-offs and next steps
 
-Each user gets a 100 MB quota. The upload service sanitizes filenames, blocks path traversal tricks, and auto-renames collisions (`file_1`, `file_2`, etc.) so nothing gets silently overwritten.
+The current implementation is a focused personal project, not a hardened general-purpose file-hosting service. The next improvements I'd prioritize are:
 
-## Two Upload Modes
-
-- **Session/JWT upload** (`/{username}/upload`) — for normal signed-in usage via the browser
-- **API token upload** (`/api/upload`) — for scripts and automation. Great for piping output from a cron job or a local backup script
-
-The frontend is intentionally simple — server-rendered templates with just enough behavior to feel smooth (login persistence via localStorage, one-click open/delete, paste-text-as-file, API token display and rotation).
-
-## What I Focused On
-
-- Auth that's straightforward but not stupid. No over-engineered OAuth flows for a personal file server.
-- File-system safety — unsafe names, path traversal, overwrite collisions. All the things that go wrong when you let people upload arbitrary files.
-- Dual access model: browser users get a dashboard, script users get a token. No extra complexity for either path.
-
-## What I'd Add Next
-
-- Replace the JSON file storage with SQLite or a real database (JSON is fragile at scale)
-- Per-file size limits and MIME-type validation
-- Token revocation or expiry policies
-- Tests for auth and file edge cases (this is the kind of project where bugs are silent until they bite you)
+- Move account data from JSON into SQLite or another database.
+- Add explicit per-file size limits and MIME-type validation.
+- Define token expiry and revocation behavior.
+- Add tests for authentication, upload validation, path traversal, and filename collisions.

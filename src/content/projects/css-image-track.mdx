@@ -1,39 +1,31 @@
 ---
 title: CSS Image <em>Track</em>
-description: Smooth image sliding component using pure CSS.
-summary: Smooth image sliding component using pure CSS.
+description: A responsive horizontal image track built with HTML and CSS, without a JavaScript dependency.
+summary: A small interaction experiment exploring image movement, timing, and responsive layout using only HTML and CSS.
 stack: HTML · CSS
-tags: ["UI", "Personal"]
+tags: ["Frontend", "CSS", "Interaction"]
 pubDate: 2025-03-21
-order: 4
+order: 6
+demoUrl: https://polite-twilight-82e0a6.netlify.app/
 ---
 
-I set myself a small challenge: build a clean sliding image gallery without touching JavaScript. No libraries, no frameworks, no JS at all — just HTML and CSS.
+CSS Image Track started as a constraint-based experiment: build a sliding image gallery without JavaScript, libraries, or a frontend framework.
 
-## Tech Stack
+The goal was to make a horizontal image track that felt smooth while keeping the markup and styling easy to reuse.
 
-HTML · CSS
+## What I explored
 
-## Live Demo
+- Structuring a horizontal image track with HTML and CSS.
+- Using CSS animation and transitions to control movement.
+- Tuning timing and easing so the motion feels deliberate.
+- Keeping the layout responsive across different viewport sizes.
 
-[https://polite-twilight-82e0a6.netlify.app/](https://polite-twilight-82e0a6.netlify.app/)
+## What I learned
 
-## Overview
+The constraint pushed the work into the layout and animation system instead of relying on JavaScript to calculate positions. It was a useful exercise in understanding how much interaction can be expressed with CSS alone.
 
-The idea was simple — a horizontal image track that scrolls smoothly. But the constraint (no JS) forced me to think differently about layout, animation, and interaction.
+It also made the limits clearer: a CSS-only version is not the right fit for every interaction pattern.
 
-CSS animations and transitions did all the heavy lifting. The trick was getting the timing and easing curves right so it feels natural rather than robotic. A little `cubic-bezier()` tweaking goes a long way.
+## Next improvements
 
-I also made sure the component is responsive — it shrinks down gracefully without breaking layout — and easy to drop into any static page with minimal markup.
-
-## What I Learned
-
-- **Small CSS decisions matter more than you'd think.** The difference between `ease-in-out` and a custom bezier curve is the difference between "okay" and "feels right."
-- **No-JS constraints force cleaner structure.** When you can't hide behind JavaScript, your HTML has to carry its weight. The markup ends up simpler and more semantic.
-- **Responsive behavior is easier** when the base layout isn't fighting a bunch of JS calculations.
-
-## What I'd Add Next
-
-- Keyboard-friendly controls (left/right arrows to navigate)
-- Optional captions and image metadata
-- A second version with touch drag support (would need a little JS, but worth it)
+I'd add keyboard-friendly controls and captions first. Drag-to-scroll behavior would be useful too, although that would require a small JavaScript enhancement and would no longer be a CSS-only implementation.

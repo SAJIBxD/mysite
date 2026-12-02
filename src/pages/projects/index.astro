@@ -3,69 +3,60 @@ import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
-type ProjectEntry = CollectionEntry<'projects'> & { date: Date };
+type ProjectEntry = CollectionEntry<'projects'>;
 
-const projects: ProjectEntry[] = (await getCollection('projects'))
-	.map((project) => ({
-		...project,
-		date: project.data.pubDate
-	}))
-	.sort((a, b) => b.date.getTime() - a.date.getTime());
+const projects = (await getCollection('projects')).sort((a, b) => {
+	const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
+	const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
 
-projects.sort((a, b) => {
-	const orderA = a.data.order;
-	const orderB = b.data.order;
-
-	if (orderA !== undefined && orderB !== undefined) {
-		return orderA - orderB;
-	}
-	if (orderA !== undefined) {
-		return -1;
-	}
-	if (orderB !== undefined) {
-		return 1;
-	}
-	return b.date.getTime() - a.date.getTime();
+	if (orderA !== orderB) return orderA - orderB;
+	return b.data.pubDate.getTime() - a.data.pubDate.getTime();
 });
 
 const tagsFor = (project: ProjectEntry): string[] => {
 	if (project.data.tags?.length) return project.data.tags;
 	if (!project.data.stack) return [];
 	return project.data.stack
-		.split(',')
-		.map((tag: string) => tag.trim())
+		.split('·')
+		.map((tag) => tag.trim())
 		.filter(Boolean);
 };
 ---
 
-<Layout title="Projects - Sajib" description="Selected projects and experiments." mainClass="projects-page">
+<Layout
+	title="Projects — Sajib"
+	description="Selected software projects by Sajib: backend services, web applications, and machine-learning experiments."
+	mainClass="projects-page"
+>
 	<header class="page-header">
 		<p class="page-eyebrow">Selected work</p>
 		<h1 class="page-title">
 			Things I've<br /><em>built.</em>
 		</h1>
 		<p class="page-subtitle">
-			A collection of projects I've worked on - web experiments, tools, and things I found
-			interesting enough to ship.
+			A selection of web applications, backend tools, and experiments. Each project includes
+			the problem I wanted to solve, how I approached it, and what I'd improve next.
 		</p>
 	</header>
 
 	<section class="projects-section">
-		<p class="section-label">Projects</p>
+		<p class="section-label">Projects & experiments</p>
 		<div class="project-list">
 			{projects.map((project, index) => (
 				<a href={`/projects/${project.id}/`} class="project-card">
 					<span class="project-num">{String(index + 1).padStart(2, '0')}</span>
 					<div class="project-body">
+						{project.data.featured ? <span class="project-featured">Featured project</span> : null}
 						<h2 class="project-title" set:html={project.data.title} />
-						<p class="project-desc">{project.data.summary ?? project.data.description ?? 'No description provided yet.'}</p>
+						<p class="project-desc">
+							{project.data.summary ?? project.data.description ?? 'Project details and implementation notes.'}
+						</p>
 						{tagsFor(project).length ? (
 							<div class="project-tags">
-								{tagsFor(project).map((tag: string) => (
-									<span class="tag">{tag}</span>
-								))}
+								{tagsFor(project).map((tag) => <span class="tag">{tag}</span>)}
 							</div>
 						) : null}
+						{project.data.stack ? <p class="project-stack">{project.data.stack}</p> : null}
 					</div>
 					<span class="project-arrow">→</span>
 				</a>

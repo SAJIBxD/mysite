@@ -1,26 +1,16 @@
 ---
 title: Movie<em>App</em>
-description: A movie discovery app with search, favorites, and detailed movie pages.
-summary: A movie discovery app with search, favorites, and detailed movie pages.
+description: A TMDB-powered movie discovery app with title search, detail pages, and locally saved favorites.
+summary: Browse popular movies, search by title, view details, and keep a favorites list in the browser.
 stack: React · Vite · TMDB API · React Router · Local Storage
-tags: ["Web App", "Personal"]
+tags: ["Frontend", "API Integration", "React"]
 pubDate: 2025-03-04
-order: 3
+order: 5
+demoUrl: https://my-app-fdd8.onrender.com/
+repoUrl: https://github.com/SAJIBxD/my-app
 ---
 
-I spend way too much time scrolling through streaming catalogs trying to decide what to watch. MovieApp is my attempt at a cleaner browsing experience — fast, minimal, no ads, no autoplay trailers.
-
-## Tech Stack
-
-React · Vite · TMDB API · React Router · Local Storage
-
-## Live Demo
-
-[https://my-app-fdd8.onrender.com/](https://my-app-fdd8.onrender.com/)
-
-## Source Code
-
-[https://github.com/SAJIBxD/my-app](https://github.com/SAJIBxD/my-app)
+I built MovieApp because I wanted a simpler way to browse movies without jumping between streaming catalogs. The project uses the TMDB API for movie data and keeps the interface focused on discovery.
 
 ## Screenshot
 
@@ -28,24 +18,22 @@ React · Vite · TMDB API · React Router · Local Storage
 
 _Home view of MovieApp deployed on Render._
 
-## What It Does
+## What it does
 
-- Shows popular movies on first load — no searching needed
-- Search by movie title with live results
-- Save favorites with a heart toggle (stays checked between sessions)
-- Full detail page: runtime, genres, rating, budget, revenue
+- Shows popular movies when the app opens.
+- Searches for titles and displays matching results.
+- Opens a detail page with information such as runtime, genres, rating, budget, and revenue.
+- Lets visitors save and remove favorites.
+- Persists the favorites list in browser local storage, so it survives a page refresh on the same browser.
 
-## Implementation Notes
+## Implementation
 
-I used **React Router** for the pages (Home, Favorites, and `/movie/:id` for details). Favorites live in a **MovieContext** so the state is shared predictably across components, and they're synced to **localStorage** — refresh the page and your saved movies are still there.
+The frontend is built with React and Vite. React Router handles the Home, Favorites, and movie-detail routes.
 
-The hard part was getting the card interactions right. Clicking a card should navigate to the details page, but clicking the heart should only toggle the favorite — not navigate. Took me a couple tries to get that right without confusing the user.
+A shared `MovieContext` keeps favorite state available across the app, while local storage persists that state between visits. Reusing the same movie-card component on the Home and Favorites pages also keeps their behavior consistent.
 
-Reusing the same card component for both Home and Favorites turned out to be a good call. Kept the UI consistent and saved me from maintaining two variants.
+One interaction needed particular care: clicking a movie card should open its detail page, while clicking the favorite control should only toggle the saved state. Keeping those actions separate prevents the controls from fighting each other.
 
-## What I'd Add Next
+## Trade-offs and next steps
 
-- Pagination or infinite scroll (the API has more results than I'm showing)
-- Genre/year/rating filters
-- Better empty and error states — nothing worse than a broken image placeholder
-- User auth so favorites sync across devices instead of living in localStorage
+Favorites currently live in the browser, so they do not sync between devices. The next improvements I'd consider are pagination, genre and year filters, more resilient loading and error states, and optional account-based syncing.

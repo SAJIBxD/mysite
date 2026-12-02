@@ -16,15 +16,15 @@ const notes = (await getCollection('notes'))
 	.sort((a, b) => b.date.getTime() - a.date.getTime());
 ---
 
-<Layout title="Notes - Sajib" description="Notes, learnings, and thoughts." mainClass="notes-page">
+<Layout title="Notes — Sajib" description="Technical notes, things I've learned, and ideas worth keeping." mainClass="notes-page">
 	<header class="page-header">
 		<p class="page-eyebrow">Writing</p>
 		<h1 class="page-title">
 			Notes &<br /><em>thoughts.</em>
 		</h1>
 		<p class="page-subtitle">
-			Fragments, learnings, and things I wanted to write down. No particular schedule - just when
-			something feels worth sharing.
+			Technical notes, small discoveries, and ideas I wanted to write down. I publish when
+			something is useful enough to explain, not on a fixed schedule.
 		</p>
 	</header>
 
@@ -40,7 +40,7 @@ const notes = (await getCollection('notes'))
 						</span>
 						<div class="note-body">
 							<h2 class="note-title" set:html={note.data.title} />
-							<p class="note-snippet">{note.data.summary ?? note.data.description ?? 'No summary provided yet.'}</p>
+							<p class="note-snippet">{note.data.summary ?? note.data.description ?? 'A note from my personal archive.'}</p>
 						</div>
 						<span class="note-arrow">→</span>
 					</a>
